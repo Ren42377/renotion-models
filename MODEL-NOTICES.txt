@@ -1,0 +1,84 @@
+AbsentMotion
+Copyright 2026 The AbsentMotion authors
+
+Based on AbsentMotion by the AbsentMotion authors, https://github.com/Comett1225/AbsentMotion
+
+Anyone who redistributes AbsentMotion or builds on it must keep this NOTICE file and show the credit above where their app lists licences or credits.
+
+Upstream model provenance and notices
+
+AI Enhance models (Real-ESRGAN)
+-------------------------------
+
+- Version: realesr-general-x4v3, realesr-general-wdn-x4v3 and realesr-animevideov3 from the Real-ESRGAN release v0.2.5.0, converted to ncnn (fp16). The general models were converted for AbsentMotion; the converted files are published as assets of this repository's ai-models-1 release. The computer-only realesrgan-x4plus and realesrgan-x4plus-anime ncnn models are distributed via this repository's ai-models-5 release.
+- Licence: BSD-3-Clause (text in appendix A.19).
+- Copyright: Copyright (c) 2021, Xintao Wang.
+- URL: https://github.com/xinntao/Real-ESRGAN
+- Used in: AI Enhance (Upscale, Sharpen detail, Sharpen faces). Downloaded on first use, after the app has shown the size, checked against its SHA-256, and removable in Settings. "Sharpen faces" finds faces with Android's own android.media.FaceDetector; no face model is downloaded.
+
+AI background removal 2.0
+-------------------------
+
+- Version: absent-cutout.bin with absent-cutout-768.param and absent-cutout-1024.param (ncnn, fp16), published as assets of this repository's ai-models-3 release (the fourth training round, used from AbsentMotion 4.4; earlier versions download the previous round from ai-models-2).
+- Licence: Apache-2.0, including the pretrained weights it contains. The Apache-2.0 text is in appendix A.21.
+- Copyright: The AbsentMotion authors.
+- Used in: "Remove Background" on images when AI background removal 2.0 is chosen (Latest version). Downloaded once after that choice, checked against its SHA-256, and removable in Settings.
+
+Background removal model (Standard)
+-----------------------------------
+
+- Version: absent-cutout-s.bin with absent-cutout-s-512.param (ncnn, fp16), published as assets of this repository's ai-models-9 release.
+- Licence: Apache-2.0, including the pretrained weights it contains. The Apache-2.0 text is in appendix A.21.
+- Copyright: The AbsentMotion authors.
+- Used in: "Remove Background" on images when Standard is chosen. Downloaded the first time it is needed and checked against its SHA-256. Without it the app uses the built-in model below.
+- Pretrained encoder: timm/mobilenetv4_conv_medium.e500_r256_in1k, revision ad66898c045c1b5223ea3f2c0830b74cf2e75bac, Apache-2.0, by Ross Wightman and timm contributors (https://huggingface.co/timm/mobilenetv4_conv_medium.e500_r256_in1k, https://github.com/huggingface/pytorch-image-models); MobileNetV4: Qin et al., "MobileNetV4: Universal Models for the Mobile Ecosystem" (https://arxiv.org/abs/2404.10518). ImageNet-pretrained encoder only; classifier discarded; no ImageNet images fetched. The Apache-2.0 text is in appendix A.21.
+
+Background removal model (built in)
+-----------------------------------
+
+- Version: android/src/foss/assets/absent_bg.abg (2,943,735 bytes, SHA-256 9bfbfcba996eb0b0b4f5da03d7dcbce704f5b8810101eb92f62b9e6d44465439), a small segmentation network trained for AbsentMotion; weights stored as 8-bit integers and expanded to 32-bit floats on load. Its inference code, shared/cpp/absent_bg/, is part of AbsentMotion.
+- Licence: Apache-2.0 ("Original student architectures, training scripts and C++ runtime: Apache License 2.0."), subject to the source notices and the CC BY attribution below.
+- Copyright: The AbsentMotion authors.
+- Used in: "Remove Background" on videos, and on images when the Standard model above is missing or cannot run. It runs on the device and nothing is downloaded.
+- Pretrained encoder: timm/mobilenetv3_large_100.ra_in1k, revision 96f46a1c52932f27492dff66c72378eb99b443a7, Apache-2.0, by Ross Wightman and timm contributors (https://huggingface.co/timm/mobilenetv3_large_100.ra_in1k, https://github.com/huggingface/pytorch-image-models); MobileNetV3: Howard et al., "Searching for MobileNetV3" (https://arxiv.org/abs/1905.02244). ImageNet-pretrained encoder only; classifier discarded; no ImageNet images fetched. The Apache-2.0 text is in appendix A.21.
+- Training pictures: 18,615 photographs under Creative Commons Attribution licences (18,559 CC BY 2.0, https://creativecommons.org/licenses/by/2.0/, and 56 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/); only explicit CC BY records were accepted, and each licence was checked at the source before use. 8,391 come from the COCO 2017 training set (https://cocodataset.org) and 10,224 from Open Images V7 (https://storage.googleapis.com/openimages/web/factsfigures_v7.html). Changes: resized; JPEG re-encoded. Image rights remain with individual creators. No picture is part of this repository or the app. The creator, title, source page and licence of every picture are listed in the file AbsentMotion-training-image-credits.txt, attached to the ai-models-3 release of this repository (https://github.com/Comett1225/AbsentMotion/releases/download/ai-models-3/AbsentMotion-training-image-credits.txt); it is not part of this repository.
+- COCO annotations: training/ground-truth masks are based on COCO Consortium annotations under CC BY 4.0 (union of all annotated instances, resized). Citation: Tsung-Yi Lin et al., Microsoft COCO: Common Objects in Context, ECCV 2014.
+- Open Images labels and metadata: Google LLC, CC BY 4.0; Kuznetsova et al., The Open Images Dataset V4, IJCV 2020.
+- Teacher: the training masks were made by BiRefNet_lite, revision aa62cd87eafb9cc43056d08ef3615a14628b831d (https://huggingface.co/ZhengPeng7/BiRefNet_lite), MIT License, Copyright (c) 2024 ZhengPeng. The teacher only made labels: none of its weights or code are in AbsentMotion. Its card states training on DIS-TR; no DIS images were used.
+
+Reduce Noise model (DPDFNet)
+----------------------------
+
+- Version: the dpdfnet2_48khz_hr model of https://github.com/ceva-ip/DPDFNet (code at commit 9bd9844a227bb6aa57e55588d8d0e961fcff1c46), taken from onnx/dpdfnet2_48khz_hr.onnx (SHA-256 7f0575a5cec0ba4ffd8f8bd657e06d007e4ccdd955d76faab922b9d3291dc14b) of https://huggingface.co/Ceva-IP/DPDFNet at revision dd6818d00f50c836fed43a6243ebe49116de5964. For AbsentMotion the network up to its mask and deep filter coefficients was converted to ncnn as dpdfnet2_48khz_hr.param (34,409 bytes, SHA-256 1f3b7a165ade5af678ff16617a252cd30a7a81ad0d184bd194050852277edd5c) and dpdfnet2_48khz_hr.bin (10,327,188 bytes, SHA-256 fb1e77583c6e1aa4e384345c431838068f6cf55f33ada51bef5446451e756e65), with the initial normalisation state added to the weights. The files are published as assets of this repository's ai-models-9 release. The STFT, the mask and the deep filter are run by AbsentMotion's own code in shared/cpp/dpdfnet/; no DPDFNet code is included.
+- Licence: Apache-2.0 for the code and the weights (text in appendix A.21).
+- Copyright: Ceva, Inc.; DPDFNet by Daniel Rika, Nino Sapir and Ido Gus, "DPDFNet: Boosting DeepFilterNet2 via Dual-Path RNN" (2025).
+- URL: https://github.com/ceva-ip/DPDFNet
+- Used in: Reduce Noise. The model is not part of the app: it is downloaded the first time Reduce Noise runs, after the app has shown its size, checked against its SHA-256, and removable in Settings. Without it the app uses the DeepFilterNet3 model below if an earlier version downloaded it, and otherwise RNNoise.
+
+Reduce Noise model (DeepFilterNet3)
+-----------------------------------
+
+- Version: the DeepFilterNet3 checkpoint models/DeepFilterNet3.zip (checkpoints/model_120.ckpt.best) of https://github.com/Rikorose/DeepFilterNet at commit 7b14b895fe7fc42cab72b4a4c1e49c982bd6404b. For AbsentMotion its weights were converted to the file deepfilternet3.amdf (4,297,222 bytes, SHA-256 ed99240a1f8c60b13c6419f56762fbc86c2925dd6df98ad653553b3c316b7aa5): batch normalisation folded into scale and bias, large tensors stored as 16-bit floats. The file is published as an asset of this repository's ai-models-6 release. It is run by AbsentMotion's own code in shared/cpp/deepfilter/, which follows the DeepFilterNet3 network and the feature and STFT code of libDF; no DeepFilterNet code is included.
+- Licence: MIT or Apache-2.0, at your option; AbsentMotion uses it under MIT (text in appendix A.33).
+- Copyright: Copyright (c) 2021 Hendrik Schröter.
+- URL: https://github.com/Rikorose/DeepFilterNet
+- Used in: Reduce Noise, when an earlier version of the app downloaded it and the DPDFNet model above is not on the device. It is no longer downloaded.
+
+Remove Object models (MI-GAN and LaMa)
+--------------------------------------
+
+- Version: Light is the MI-GAN migan_512_places2.pt checkpoint (SHA-256 1d6087eee0aac8923ad2606be5d8caeb4824d3e4de331995e420c74e124a466a) of https://github.com/Picsart-AI-Research/MI-GAN at commit 2b793c5ece43f4253e32d4afc257120a5deed6f5, converted to ncnn (fp16) as migan-512.param and migan-512.bin. Strong is the LaMa big-lama generator from big-lama.zip (SHA-256 f1b358ca24093b93a106183b98a3dea6e8ed09f3b43ea7251eb2c81e7b4575f6, linked from https://github.com/advimman/lama at commit 786f5936b27fb3dacd2b1ad799e4de968ea697e7), converted to ncnn (fp16) as big-lama.param and big-lama.bin; for the conversion its Fourier transforms were rewritten as matrix products and its discriminator was left out. Both are published as assets of this repository's ai-models-7 release.
+- Licence: MI-GAN code and weights MIT (LICENSE and LICENSE-WEIGHTS, text in appendix A.34); LaMa code and weights Apache-2.0 (text in appendix A.21).
+- Copyright: Copyright (c) 2024 Picsart AI Research (PAIR) (MI-GAN); Copyright 2021 Samsung Research (LaMa).
+- URL: https://github.com/Picsart-AI-Research/MI-GAN and https://github.com/advimman/lama
+- Used in: Remove Object (Light and Strong). The models are not part of the app: each is downloaded the first time it is used, after the app has shown its size, checked against its SHA-256, and removable in Settings.
+
+Split into layers model (MobileSAM)
+-----------------------------------
+
+- Version: the MobileSAM weights/mobile_sam.pt checkpoint (40,728,226 bytes, SHA-256 6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f) of https://github.com/ChaoningZhang/MobileSAM at commit f706ad9c4eb7f219c00d9050e46328518ffb65d2: a TinyViT image encoder with the prompt encoder and mask decoder of Segment Anything. Converted to ncnn as mobilesam_encoder.param, mobilesam_encoder.bin, mobilesam_decoder.param and mobilesam_decoder.bin: batch norms folded into convolutions, most weights rounded to fp16, and the prompt-encoder constants for one positive point and the dense positional encoding stored in the decoder. Published as assets of this repository's ai-models-8 release.
+- Licence: MobileSAM code and weights Apache-2.0 (text in appendix A.21); the Segment Anything design and weights in it Apache-2.0 (text in appendix A.21); the TinyViT code MIT (text in appendix A.38).
+- Copyright: Copyright (c) Meta Platforms, Inc. and affiliates (Segment Anything code in MobileSAM); the MobileSAM authors (Chaoning Zhang and others) for the distilled weights; Copyright (c) Microsoft Corporation (TinyViT).
+- URL: https://github.com/ChaoningZhang/MobileSAM, https://github.com/facebookresearch/segment-anything and https://github.com/microsoft/Cream/tree/main/TinyViT
+- Used in: Split into layers. The model is not part of the app: it is downloaded the first time Split into layers runs, after the app has shown its size, checked against its SHA-256, and removable in Settings.
+
